@@ -77,7 +77,8 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.55rem); letter-spacing: -.047em; line-heig
 .socials a { border: 1px solid #726f61; padding: .65rem 1.2rem; border-radius: 2px; }
 .socials a:hover { border-color: var(--gold); color: var(--gold); }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-footer .bar { min-height: 5rem; }
+footer .bar { min-height: 5rem; flex-wrap: wrap; padding-block: 1rem; }
+.credits p + p { font-family: var(--serif); color: var(--paper); font-size: 1.05rem; }
 @media (max-width: 680px) {
   .mast .bar { min-height: 3.8rem; }
   nav { font-size: .92rem; }
