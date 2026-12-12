@@ -2,7 +2,7 @@
 
 const liveUrl =
   "https://gist.githubusercontent.com/jedcrisp/df4ec2d6c1e7e45230418bc7454fc129/raw/baseline.json";
-const cacheKey = "jedcrisp-social-v1";
+const cacheKey = "jedcrisp-social-v2";
 const byId = (id) => document.getElementById(id);
 const write = (id, text) => {
   byId(id).textContent = text;
@@ -128,6 +128,101 @@ function element(tag, className, text) {
   return node;
 }
 
+function numericCount(count) {
+  if (typeof count !== "string") return count;
+  return Math.round(
+    parseFloat(count) * { K: 1e3, M: 1e6, B: 1e9 }[count.slice(-1)],
+  );
+}
+
+function renderPlays(last) {
+  const accounts = feed.accounts;
+  const other = accounts.facebookMusicReels;
+  const tiktok = accounts.tiktokVideos;
+  const sources = [
+    {
+      label: "Facebook",
+      count: last.views + (other?.views ?? 0),
+      rounded: other?.rounded,
+      scope: other ? other.posts + 1 + " music reels" : "Featured music reel",
+      at: last.at,
+    },
+    {
+      label: "YouTube",
+      count: accounts.youtube?.views,
+      scope: "Channel views",
+      at: accounts.youtube?.at,
+    },
+    {
+      label: "TikTok",
+      count: tiktok?.views,
+      rounded: tiktok?.rounded,
+      scope: tiktok ? tiktok.posts + " public videos" : "Video views",
+      at: tiktok?.at,
+    },
+    {
+      label: "SoundCloud",
+      count: accounts.soundcloudLifetime?.plays,
+      scope: "All-time plays",
+      at: accounts.soundcloudLifetime?.at,
+    },
+    {
+      label: "Spotify",
+      count: accounts.spotifyStreams?.streams,
+      scope: "Catalog streams",
+      at: accounts.spotifyStreams?.at,
+    },
+    {
+      label: "Apple Music",
+      count: accounts.appleMusicPlays?.plays,
+      scope: "Catalog plays",
+      at: accounts.appleMusicPlays?.at,
+    },
+  ];
+  const rows = document.createDocumentFragment();
+  let total = 0,
+    included = 0,
+    approximate = false;
+  for (const source of sources) {
+    const row = element("li");
+    const available = knownCount(source.count);
+    const rounded = source.rounded || typeof source.count === "string";
+    const value = available ? numericCount(source.count) : 0;
+    let detail = available
+      ? source.scope + " · " + stamp(source.at)
+      : "Awaiting verified lifetime plays";
+    if (source.label === "Facebook" && other) {
+      detail =
+        source.scope +
+        " · Featured reel " +
+        stamp(last.at) +
+        " · Other reels " +
+        stamp(other.at);
+    }
+    if (available) {
+      included++;
+      total += value;
+      approximate ||= Boolean(rounded);
+    }
+    row.append(
+      element("span", "", source.label),
+      element(
+        "b",
+        "",
+        available ? (rounded ? "≈" + compact.format(value) : show(value)) : "—",
+      ),
+      element("small", "", detail),
+    );
+    rows.append(row);
+  }
+  write(
+    "plays-total",
+    approximate ? "≈" + show(Math.round(total / 100) * 100) : show(total),
+  );
+  write("plays-toggle", included + " platforms · Breakdown");
+  byId("plays-sources").replaceChildren(rows);
+}
+
 function renderAccounts() {
   const rows = document.createDocumentFragment();
   let total = 0,
@@ -186,9 +281,7 @@ function renderAccounts() {
       accounts++;
       if (typeof followers === "string") {
         rounded = true;
-        total +=
-          parseFloat(followers) *
-          { K: 1e3, M: 1e6, B: 1e9 }[followers.slice(-1)];
+        total += numericCount(followers);
       } else total += followers;
     }
   }
@@ -323,6 +416,7 @@ function render() {
           ? "Reel check overdue"
           : "Last reel check";
   label.textContent = source + " · " + stamp(feed.attempt.at);
+  renderPlays(last);
   renderAccounts();
   draw();
 }
@@ -387,6 +481,11 @@ if (!feed)
       }
     })
     .catch(() => {});
+byId("plays-toggle").addEventListener("click", () => {
+  const details = byId("plays-details");
+  details.hidden = !details.hidden;
+  byId("plays-toggle").setAttribute("aria-expanded", String(!details.hidden));
+});
 byId("refresh").addEventListener("click", refresh);
 byId("period").addEventListener("change", draw);
 window.addEventListener("resize", draw);

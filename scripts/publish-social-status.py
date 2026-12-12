@@ -20,6 +20,9 @@ GROUPS = {
     "soundcloud": ("soundcloud", ("followers",)),
     "soundcloud-plays": ("soundcloudPlays", ("plays",)),
     "spotify": ("spotify", ("followers", "listeners")),
+    "soundcloud-lifetime": ("soundcloudLifetime", ("plays",)),
+    "spotify-streams": ("spotifyStreams", ("streams",)),
+    "apple-music-plays": ("appleMusicPlays", ("plays",)),
 }
 
 
@@ -29,6 +32,36 @@ def count(value):
     if re.fullmatch(r"[1-9][0-9]{0,2}(?:\.[0-9]{1,2})?[KMB]", value.upper()):
         return value.upper()
     raise argparse.ArgumentTypeError("Use a whole count or the platform's rounded count such as 1.9K")
+
+
+VIDEO_GROUPS = {"facebook-music-reels": "facebookMusicReels", "tiktok-videos": "tiktokVideos"}
+FEATURED_REEL_ID = "1486032806794457"
+
+
+def video_count(value):
+    video_id, separator, plays = value.partition("=")
+    if not separator or not re.fullmatch(r"[0-9]{8,24}", video_id):
+        raise argparse.ArgumentTypeError("Provide a video ID and its displayed count as ID=COUNT")
+    return video_id, count(plays)
+
+
+def video_totals(pairs, exclude=None):
+    counts = {}
+    for video_id, plays in pairs:
+        if video_id == exclude:
+            continue
+        if video_id in counts and counts[video_id] != plays:
+            raise ValueError("Conflicting counts for the same video")
+        counts[video_id] = plays
+    total = 0
+    rounded = False
+    for plays in counts.values():
+        if isinstance(plays, str):
+            total += round(float(plays[:-1]) * {"K": 1000, "M": 1000000, "B": 1000000000}[plays[-1]])
+            rounded = True
+        else:
+            total += plays
+    return {"views": total, "posts": len(counts), "rounded": int(rounded)}
 
 
 def timestamp(value):
@@ -71,6 +104,11 @@ def update(feed, at, args):
         # A retry which lost access cannot invalidate a successful read at the same instant.
         if at > feed["attempt"]["at"] or args.reel:
             feed["attempt"] = {"at": at, "ok": bool(args.reel)}
+    for flag, key in VIDEO_GROUPS.items():
+        values = getattr(args, flag.replace("-", "_"))
+        if values and at >= feed["accounts"].get(key, {}).get("at", ""):
+            excluded = FEATURED_REEL_ID if flag == "facebook-music-reels" else None
+            feed["accounts"][key] = {"at": at, **video_totals(values, exclude=excluded)}
     for flag, (key, fields) in GROUPS.items():
         values = getattr(args, flag.replace("-", "_"))
         if values is not None and at >= feed["accounts"].get(key, {}).get("at", ""):
@@ -87,9 +125,13 @@ def main():
     for flag, (_, fields) in GROUPS.items():
         parser.add_argument("--" + flag, nargs=len(fields), type=count,
                             metavar=tuple(field.upper() for field in fields))
+    for flag in VIDEO_GROUPS:
+        parser.add_argument("--" + flag, nargs="+", type=video_count, metavar="VIDEO_ID=COUNT")
     args = parser.parse_args()
+    group_keys = {flag: key for flag, (key, _) in GROUPS.items()}
+    group_keys.update(VIDEO_GROUPS)
     if not (args.due or args.unavailable or args.reel or any(
-            getattr(args, f.replace("-", "_")) for f in GROUPS)):
+            getattr(args, f.replace("-", "_")) for f in group_keys)):
         parser.error("Provide a check or an account group")
     now = datetime.now(timezone.utc)
     at = args.at or timestamp(now.isoformat())
@@ -100,8 +142,9 @@ def main():
         feed = read_feed()
         if args.due:
             cutoff = timestamp((now - timedelta(hours=1)).isoformat())
-            print(" ".join(flag for flag, (key, _) in GROUPS.items()
-                           if feed["accounts"].get(key, {}).get("at", "") <= cutoff) or "none")
+            print(" ".join(flag for flag, key in group_keys.items()
+                           if (key != "appleMusicPlays" or key in feed["accounts"])
+                           and feed["accounts"].get(key, {}).get("at", "") <= cutoff) or "none")
             return
         original = json.dumps(feed, sort_keys=True)
         update(feed, at, args)

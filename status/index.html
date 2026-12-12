@@ -40,6 +40,18 @@
       </div>
       <noscript>Turn on JavaScript to load the latest music stats.</noscript>
       <div class="summary">
+        <section class="summary-card plays-total">
+          <h2>Total views &amp; listens</h2>
+          <strong id="plays-total">—</strong>
+          <button
+            id="plays-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="plays-details"
+          >
+            Platform breakdown
+          </button>
+        </section>
         <section class="summary-card">
           <h2>Reel views</h2>
           <strong id="views">—</strong>
@@ -51,6 +63,19 @@
           <p id="audience-scope">Across tracked accounts</p>
         </section>
       </div>
+      <section
+        class="plays-details panel"
+        id="plays-details"
+        hidden
+        aria-labelledby="plays-title"
+      >
+        <h2 id="plays-title">Views &amp; listens by platform</h2>
+        <ul id="plays-sources"></ul>
+        <p>
+          Lifetime views, plays and streams from the latest checks. Repeat plays
+          count. The ≈ symbol marks estimates from rounded platform counters.
+        </p>
+      </section>
       <div class="columns">
         <section class="panel reel" aria-labelledby="reel-title">
           <div class="release">
