@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10251e">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="apple-mobile-web-app-title" content="Jed Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="Jed Crisp’s music audience, reel views and engagement.">
+  <title>Social overview · Jed Crisp</title>
+  <link rel="manifest" href="/status/app.webmanifest">
+  <link rel="apple-touch-icon" href="/status/icon-192.png">
+  <link rel="icon" href="/status/icon-192.png">
+  <link rel="stylesheet" href="/status/dashboard.css">
+  <script src="/status/dashboard.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="signature" href="/music/"><span class="monogram" aria-hidden="true">JC</span> Jed Crisp</a>
+    <span class="edition">Artist dashboard</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title-row"><div><h1>Social overview</h1><p id="status" role="status">Loading the latest counts…</p></div>
+    <button id="refresh" type="button">Refresh</button>
+  </div>
+  <noscript>Turn on JavaScript to load the latest music stats.</noscript>
+  <div class="summary">
+    <section class="summary-card"><h2>Reel views</h2><strong id="views">—</strong><p id="view-change">Ain’t No Saint · Facebook</p></section>
+    <section class="summary-card audience-total"><h2>Followers &amp; subscribers</h2><strong id="audience-total">—</strong><p id="audience-scope">Across tracked accounts</p></section>
+  </div>
+  <div class="columns">
+    <section class="panel reel" aria-labelledby="reel-title">
+      <div class="release">
+        <img src="/music/media/aint-no-saint.webp" width="80" height="80" alt="">
+        <div><p class="overline">Featured reel</p><h2 id="reel-title"><a href="https://www.facebook.com/reel/1486032806794457/">Ain’t No Saint</a></h2><p>Facebook · Original lyric reel</p></div>
+      </div>
+      <div class="reel-inner">
+        <h3>Engagement</h3><dl class="engagement">
+          <div><dt>Likes</dt><dd id="likes">—</dd></div>
+          <div><dt>Reactions</dt><dd id="reactions">—</dd></div>
+          <div><dt>Comments</dt><dd id="comments">—</dd></div>
+          <div><dt>Shares</dt><dd id="shares">—</dd></div>
+        </dl>
+        <div class="history-heading"><h3>View history</h3><label class="sr" for="period">View history period</label>
+          <select id="period"><option value="24">24 hours</option><option value="168">7 days</option><option value="720">30 days</option></select>
+        </div>
+        <p class="history-summary" id="growth">Waiting for observations</p>
+        <canvas id="chart" role="img" aria-label="Reel view history"></canvas>
+        <div class="axis"><span id="chart-start"></span><span id="chart-end"></span></div>
+        <div class="milestone"><div><h3>Next milestone</h3><span id="goal">—</span></div><progress id="progress" max="500" value="0" aria-label="Progress through this 500-view milestone"></progress><p id="remaining"></p></div>
+        <p class="stamp" id="reel-stamp"></p>
+      </div>
+    </section>
+    <section class="panel channels" aria-labelledby="channels-title"><div class="section-heading"><p class="overline">Audience</p><h2 id="channels-title">By account</h2></div>
+      <ul id="accounts"></ul><p class="footnote">Totals count each account separately. A listener can follow on more than one platform.</p>
+    </section>
+  </div>
+  <footer><span>Reel checks every 15 min · Account checks hourly</span><span>All times Central</span></footer>
+</main>
+</body>
+</html>
