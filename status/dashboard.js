@@ -73,6 +73,14 @@ const channels = [
     url: "https://open.spotify.com/artist/1s4xfDiGsuQWcUnxCqL4oB",
     extra: ["listeners", "monthly listeners"],
   },
+  {
+    key: "suno",
+    mark: "Su",
+    name: "Suno",
+    handle: "@jedidiahcrisp",
+    url: "https://suno.com/@jedidiahcrisp",
+    extra: ["likes", "profile likes"],
+  },
 ];
 let feed,
   loading = false,
@@ -171,6 +179,12 @@ function renderPlays(last) {
       count: accounts.spotifyStreams?.streams,
       scope: "Catalog streams",
       at: accounts.spotifyStreams?.at,
+    },
+    {
+      label: "Suno",
+      count: accounts.suno?.plays,
+      scope: "Profile plays",
+      at: accounts.suno?.at,
     },
     {
       label: "Apple Music",

@@ -22,6 +22,7 @@ GROUPS = {
     "spotify": ("spotify", ("followers", "listeners")),
     "soundcloud-lifetime": ("soundcloudLifetime", ("plays",)),
     "spotify-streams": ("spotifyStreams", ("streams",)),
+    "suno": ("suno", ("followers", "plays", "likes")),
     "apple-music-plays": ("appleMusicPlays", ("plays",)),
 }
 
