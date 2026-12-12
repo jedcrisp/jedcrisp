@@ -1,5 +1,7 @@
 {
-  "name": "Jed Crisp · Social overview",
+  "id": "/status/",
+  "name": "Jed Stats",
+  "description": "Jed Crisp’s social views, music streams and follower counts.",
   "short_name": "Jed Stats",
   "start_url": "/status/",
   "scope": "/status/",
@@ -15,6 +17,7 @@
     {
       "src": "/status/icon-512.png",
       "sizes": "512x512",
+      "purpose": "any maskable",
       "type": "image/png"
     }
   ]

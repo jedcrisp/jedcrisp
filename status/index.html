@@ -6,6 +6,11 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
+    <script>
+      if (location.pathname === "/status") {
+        location.replace("/status/" + location.search + location.hash);
+      }
+    </script>
     <meta name="theme-color" content="#10251e" />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="apple-mobile-web-app-title" content="Jed Stats" />
@@ -19,6 +24,7 @@
     <link rel="apple-touch-icon" href="/status/icon-192.png" />
     <link rel="icon" href="/status/icon-192.png" />
     <link rel="stylesheet" href="/status/dashboard.css" />
+    <script src="/status/install.js" defer></script>
     <script src="/status/dashboard.js" defer></script>
   </head>
   <body>
@@ -27,7 +33,9 @@
         <a class="signature" href="/music/"
           ><span class="monogram" aria-hidden="true">JC</span> Jed Crisp</a
         >
-        <span class="edition">Artist dashboard</span>
+        <button id="install-app" type="button" hidden>
+          Add to Home Screen
+        </button>
       </div>
     </header>
     <main class="wrap">
@@ -166,5 +174,44 @@
         ><span>All times Central</span>
       </footer>
     </main>
+    <dialog id="install-guide" aria-labelledby="install-title">
+      <img src="/status/icon-192.png" width="48" height="48" alt="" />
+      <h2 id="install-title">Add Jed Stats to your Home Screen</h2>
+      <div id="install-iphone" hidden>
+        <ol>
+          <li>Open <b>jedcrisp.com/status/</b> in Safari.</li>
+          <li>Tap <b>Share</b>. It may be inside the page menu.</li>
+          <li>
+            Choose <b>Add to Home Screen</b>. If shown, turn on
+            <b>Open as Web App</b>, then tap <b>Add</b>.
+          </li>
+        </ol>
+      </div>
+      <div id="install-android" hidden>
+        <ol>
+          <li>Open <b>jedcrisp.com/status/</b> in Chrome.</li>
+          <li>
+            Tap the three-dot menu, then <b>Install and create shortcut</b> or
+            <b>Add to Home screen</b>.
+          </li>
+          <li>Choose <b>Install</b> and confirm.</li>
+        </ol>
+      </div>
+      <div id="install-desktop" hidden>
+        <p>
+          Scan with your phone’s camera to open Jed Stats, then tap
+          <b>Add to Home Screen</b>.
+        </p>
+        <img
+          class="phone-qr"
+          src="/status/phone-qr.png"
+          width="155"
+          height="155"
+          alt="QR code for the Jed Stats dashboard"
+        />
+        <p class="phone-url">jedcrisp.com/status/</p>
+      </div>
+      <form method="dialog"><button type="submit">Done</button></form>
+    </dialog>
   </body>
 </html>

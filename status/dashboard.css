@@ -57,10 +57,6 @@ a {
   font-style: italic;
   font-weight: bold;
 }
-.edition {
-  font-size: 0.9rem;
-  color: #cedbcf;
-}
 h1,
 h2,
 h3,
@@ -543,7 +539,62 @@ footer {
   .engagement dt {
     font-size: 0.83rem;
   }
-  .edition {
-    font-size: 0.84rem;
-  }
+}
+
+#install-app,
+#install-guide button {
+  border: 1px solid #72927e;
+  border-radius: 8px;
+  background: #e1edd9;
+  color: #193b2c;
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.88rem;
+  min-height: 44px;
+  padding: 0 13px;
+  cursor: pointer;
+}
+.mast {
+  padding-top: env(safe-area-inset-top);
+}
+#install-guide {
+  box-sizing: border-box;
+  width: min(370px, calc(100% - 32px));
+  max-height: calc(100% - 40px);
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  color: var(--ink);
+  box-shadow: 0 16px 60px #10251e33;
+}
+#install-guide::backdrop {
+  background: #10251e84;
+}
+#install-guide img:first-child {
+  border-radius: 10px;
+}
+#install-guide h2 {
+  margin: 9px 0 14px;
+  font: 1.7rem/1.12 var(--serif);
+}
+#install-guide ol {
+  padding-left: 1.3em;
+}
+#install-guide p,
+#install-guide li {
+  line-height: 1.5;
+}
+#install-guide li + li {
+  margin-top: 8px;
+}
+.phone-qr {
+  display: block;
+  margin: 12px auto 3px;
+}
+.phone-url {
+  text-align: center;
+}
+#install-guide form {
+  margin-top: 18px;
+  text-align: right;
 }
